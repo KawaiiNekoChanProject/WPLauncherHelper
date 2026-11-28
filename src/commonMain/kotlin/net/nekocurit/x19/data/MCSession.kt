@@ -2,7 +2,7 @@ package net.nekocurit.x19.data
 
 import net.nekocurit.x19.data.entity.X19AuthenticationEntity
 
-data class WPLauncherSession(
+data class MCSession(
     val id: ULong,
     var token: String,
     var name: String = ""

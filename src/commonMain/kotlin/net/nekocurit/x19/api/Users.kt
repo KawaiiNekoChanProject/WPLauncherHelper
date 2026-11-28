@@ -1,14 +1,14 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
-import net.nekocurit.x19.WPLauncherAccountAPI
+import net.nekocurit.x19.WPFLauncherAccountAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.user.X19User
 import net.nekocurit.x19.data.user.X19UserDetails
 import net.nekocurit.x19.data.user.X19UserPublicState
 
-suspend fun WPLauncherAccountAPI.getUser(id: ULong) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.getUser(id: ULong) = postWithAuth(
     path = "/user/query/search-by-uid",
     body = """{"user_id":"$id"}"""
 )
@@ -16,7 +16,7 @@ suspend fun WPLauncherAccountAPI.getUser(id: ULong) = postWithAuth(
     .throwOnNotOk()
     .decode<X19User>(this)
 
-suspend fun WPLauncherAccountAPI.getUser(ids: Collection<ULong>) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.getUser(ids: Collection<ULong>) = postWithAuth(
     path = "/user/query/search-by-ids",
     body = """{"entity_ids":[${ids.joinToString(",")}]}"""
 )
@@ -30,7 +30,7 @@ suspend fun WPLauncherAccountAPI.getUser(ids: Collection<ULong>) = postWithAuth(
  * @param input 名称或者邮箱
  * @param isMail 是否为邮箱搜索
  */
-suspend fun WPLauncherAccountAPI.searchFriends(input: String, isMail: Boolean = input.contains("@")) = postWithAuth("/user-search-friend", """{"name_or_mail":"$input","mail_flag":$isMail}""")
+suspend fun WPFLauncherAccountAPI.searchFriends(input: String, isMail: Boolean = input.contains("@")) = postWithAuth("/user-search-friend", """{"name_or_mail":"$input","mail_flag":$isMail}""")
     .body<ResponseX19BaseMulti>()
     .throwOnNotOk()
     .decode<X19UserDetails>(this)
@@ -40,7 +40,7 @@ suspend fun WPLauncherAccountAPI.searchFriends(input: String, isMail: Boolean = 
  *
  * @param id 用户Id
  */
-suspend fun WPLauncherAccountAPI.getUserPublicState(id: ULong) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.getUserPublicState(id: ULong) = postWithAuth(
     path = "/user-stat/get-user-state",
     body = """{"search_id":"$id"}"""
 )
@@ -55,7 +55,7 @@ suspend fun WPLauncherAccountAPI.getUserPublicState(id: ULong) = postWithAuth(
  * @param id 用户Id
  * @param state true=点赞, false=取消
  */
-suspend fun WPLauncherAccountAPI.likeUser(id: ULong, state: Boolean = true) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.likeUser(id: ULong, state: Boolean = true) = postWithAuth(
     path = "/user-personal-page-like/update",
     body = """{"entity_id":"${session.id}","visitor_user_id":"${session.id}","personal_page_owner_user_id":"$id","has_like":$state}"""
 )

@@ -1,4 +1,4 @@
-package net.nekocurit.x19.data.cookie
+package net.nekocurit.mc.cookie
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -6,9 +6,9 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
 import net.nekocurit.utils.json
 
-data class WPLauncherCookieRaw(
+data class MCCookieRaw(
     var raw: String
-): AbstractWPLauncherCookie() {
+): AbstractMCCookie() {
 
     @Suppress("SpellCheckingInspection")
     @Serializable

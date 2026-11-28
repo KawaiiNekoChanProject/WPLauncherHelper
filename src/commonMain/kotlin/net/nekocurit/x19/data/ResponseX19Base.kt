@@ -4,7 +4,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.decodeFromJsonElement
 import net.nekocurit.utils.json
-import net.nekocurit.x19.WPLauncherAccountAPI
+import net.nekocurit.x19.WPFLauncherAccountAPI
 
 @Serializable
 data class ResponseX19Base(
@@ -22,7 +22,7 @@ data class ResponseX19Base(
 
     fun unit() = let { }
 
-    inline fun <reified T: X19AuthEntity> decode(api: WPLauncherAccountAPI, block: T.() -> Unit = {}) = json
+    inline fun <reified T: X19AuthEntity> decode(api: WPFLauncherAccountAPI, block: T.() -> Unit = {}) = json
         .decodeFromJsonElement<T>(entity)
         .also {
             it.api = api

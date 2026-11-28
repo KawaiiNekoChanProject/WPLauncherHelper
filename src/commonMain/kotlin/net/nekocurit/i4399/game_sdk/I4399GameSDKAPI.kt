@@ -29,7 +29,7 @@ import net.nekocurit.i4399.x19.data.Response4399X19Done
 import net.nekocurit.i4399.x19.data.Response4399X19Oauth
 import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.utils.nextString
-import net.nekocurit.x19.data.cookie.WPLauncherCookie4399Com
+import net.nekocurit.mc.cookie.MCCookie4399Com
 import kotlin.random.Random
 import kotlin.time.Duration.Companion.seconds
 
@@ -97,7 +97,7 @@ class I4399GameSDKAPI(
         password: String,
         onCaptcha: suspend (ByteArray) -> String,
         onRealName: suspend () -> Pair<String, String>
-    ): WPLauncherCookie4399Com {
+    ): MCCookie4399Com {
         val preFullSession = client.cookies(I4399_API_URL).count() > 2
         val forms1 = sessionNotNull.forms.toMutableMap()
         forms1["auth_action"] = "ORILOGIN"
@@ -155,7 +155,7 @@ class I4399GameSDKAPI(
                 if (it.message == "该账号异常，无法登录" && !preFullSession) return login(username, password, onCaptcha, onRealName)
             }
             .checkState()
-            .let { WPLauncherCookie4399Com(it.result.uid, it.result.state) }
+            .let { MCCookie4399Com(it.result.uid, it.result.state) }
     }
 
     /**
@@ -171,7 +171,7 @@ class I4399GameSDKAPI(
         password: String,
         personal: Pair<String, String>,
         onCaptcha: suspend (ByteArray) -> String
-    ): WPLauncherCookie4399Com {
+    ): MCCookie4399Com {
         val forms1 = sessionNotNull.forms.toMutableMap()
         forms1["auth_action"] = "register"
         forms1["reg_mode"] = "reg_normal"

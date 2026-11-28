@@ -1,4 +1,4 @@
-package net.nekocurit.x19.data.cookie
+package net.nekocurit.mc.cookie
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
@@ -11,7 +11,7 @@ import kotlin.random.Random
 
 @Suppress("SpellCheckingInspection")
 @Serializable
-data class WPLauncherCookie4399Com(
+data class MCCookie4399Com(
     @SerialName("aim_info")
     val aimInfo: String = """{"aim":"127.0.0.1","country":"CN","tz":"+0800","tzid":""}""",
     @SerialName("realname")
@@ -39,7 +39,7 @@ data class WPLauncherCookie4399Com(
     val clientLoginSn: String = Random.nextString(16),
     @SerialName("deviceid")
     val deviceId: String = Random.nextString(16),
-): AbstractWPLauncherCookie() {
+): AbstractMCCookie() {
     constructor(uid: ULong, state: String): this(uid = uid.toString(), session = state)
 
     override fun getUdId() = userDeviceId

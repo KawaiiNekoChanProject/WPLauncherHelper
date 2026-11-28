@@ -5,8 +5,8 @@ import kotlinx.serialization.Serializable
 import net.nekocurit.utils.nextString
 import net.nekocurit.utils.json
 import net.nekocurit.x19.NetEaseEncryptUtils
-import net.nekocurit.x19.WPLUpdaterAPI
-import net.nekocurit.x19.data.cookie.AbstractWPLauncherCookie
+import net.nekocurit.x19.WPFLUpdaterAPI
+import net.nekocurit.mc.cookie.AbstractMCCookie
 import net.nekocurit.x19.data.entity.X19LoginOtp
 import kotlin.random.Random
 
@@ -56,7 +56,7 @@ data class RequestX19Authentication(
         @SerialName("pay_channel")
         val payChannel: String = "netease"
     ) {
-        constructor(cookie: AbstractWPLauncherCookie, aid: ULong, latest: String): this(
+        constructor(cookie: AbstractMCCookie, aid: ULong, latest: String): this(
             macAddress = "00-00-00-00-00-00",
             udid = cookie.getUdId(),
             appVersion = latest,
@@ -67,10 +67,10 @@ data class RequestX19Authentication(
     }
 
     companion object {
-        suspend fun fromLoginOtpRespond(cookie: AbstractWPLauncherCookie, data: X19LoginOtp) = RequestX19Authentication(cookie, data, WPLUpdaterAPI.newInstance().get().version)
+        suspend fun fromLoginOtpRespond(cookie: AbstractMCCookie, data: X19LoginOtp) = RequestX19Authentication(cookie, data, WPFLUpdaterAPI.newInstance().get().version)
     }
 
-    constructor(cookie: AbstractWPLauncherCookie, data: X19LoginOtp, latest: String): this(
+    constructor(cookie: AbstractMCCookie, data: X19LoginOtp, latest: String): this(
         otpToken = data.otpToken,
         aid = data.aid,
         sauth = cookie.toCookie().toString().replace(""""platform":"ad"""", """"platform":"pc""""),

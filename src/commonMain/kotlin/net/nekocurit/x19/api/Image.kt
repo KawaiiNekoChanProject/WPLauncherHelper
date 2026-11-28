@@ -1,7 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.body
-import net.nekocurit.x19.WPLauncherAccountAPI
+import net.nekocurit.x19.WPFLauncherAccountAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.image.X19ImageUpload
 
@@ -12,7 +12,7 @@ import net.nekocurit.x19.data.image.X19ImageUpload
  *
  *  **使用时请遵循中国大陆相关法律法规及 WPLauncher EULA, 严禁上传违规图片**
  */
-suspend fun WPLauncherAccountAPI.requestImageUpload() = postWithAuth(
+suspend fun WPFLauncherAccountAPI.requestImageUpload() = postWithAuth(
     path = "/image-upload-token",
     body = """{"token":null,"url":null,"verify":false,"entity_id":null}"""
 )
