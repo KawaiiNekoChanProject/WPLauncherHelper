@@ -7,7 +7,6 @@ import io.ktor.client.plugins.onUpload
 import io.ktor.client.request.*
 import io.ktor.client.statement.bodyAsText
 import io.ktor.http.*
-import io.ktor.http.content.OutgoingContent
 import io.ktor.utils.io.ByteReadChannel
 import korlibs.encoding.Base64
 import kotlinx.serialization.SerialName
@@ -17,7 +16,7 @@ import kotlinx.serialization.json.JsonNull
 import net.nekocurit.utils.json
 import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.utils.serializer.InstantLongSSerializer
-import net.nekocurit.x19.WPLauncherAPI
+import net.nekocurit.x19.WPFLauncherAPI
 import kotlin.time.Instant
 
 /**
@@ -70,7 +69,7 @@ data class NetEaseBucketSession(
             val token = token.removePrefix("Policy ").split(":")
             require(token.size == 2) { "token 格式错误" }
 
-            return NetEaseBucketSession(newPrivateHttpClient(WPLauncherAPI.internal), token[0], token[1])
+            return NetEaseBucketSession(newPrivateHttpClient(WPFLauncherAPI.internal), token[0], token[1])
         }
 
     }

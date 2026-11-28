@@ -1,7 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
-import net.nekocurit.x19.WPLauncherAccountAPI
+import net.nekocurit.x19.WPFLauncherAccountAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.game.X19RentalServer
@@ -12,7 +12,7 @@ import net.nekocurit.x19.data.game.X19RentalServerJoinInfo
  *
  * @param key 关键词 可直接填写服务器号
  */
-suspend fun WPLauncherAccountAPI.searchRentalServers(key: String) = postWithAuth("/rental-server/query/available-public-server", """{"offset":0,"sort_type":0,"world_name_key":"$key"}""")
+suspend fun WPFLauncherAccountAPI.searchRentalServers(key: String) = postWithAuth("/rental-server/query/available-public-server", """{"offset":0,"sort_type":0,"world_name_key":"$key"}""")
     .body<ResponseX19BaseMulti>()
     .throwOnNotOk()
     .decode<X19RentalServer>(this)
@@ -22,7 +22,7 @@ suspend fun WPLauncherAccountAPI.searchRentalServers(key: String) = postWithAuth
  *
  * @param serverId 服务器号
  */
-suspend fun WPLauncherAccountAPI.getRentalServerInfo(serverId: ULong) = postWithAuth("/rental-server-details/get", """{"server_id":"$serverId"}""")
+suspend fun WPFLauncherAccountAPI.getRentalServerInfo(serverId: ULong) = postWithAuth("/rental-server-details/get", """{"server_id":"$serverId"}""")
     .body<ResponseX19Base>()
     .throwOnNotOk()
     .decode<X19RentalServer>(this)
@@ -33,7 +33,7 @@ suspend fun WPLauncherAccountAPI.getRentalServerInfo(serverId: ULong) = postWith
  * @param serverId 服务器号
  * @param password 密码
  */
-suspend fun WPLauncherAccountAPI.getRentalServerJoinInfo(serverId: ULong, password: String = "") = postWithAuth("/rental-server-world-enter/get", """{"server_id":"$serverId","pwd":"$password"}""")
+suspend fun WPFLauncherAccountAPI.getRentalServerJoinInfo(serverId: ULong, password: String = "") = postWithAuth("/rental-server-world-enter/get", """{"server_id":"$serverId","pwd":"$password"}""")
     .body<ResponseX19Base>()
     .throwOnNotOk()
     .decode<X19RentalServerJoinInfo>(this)

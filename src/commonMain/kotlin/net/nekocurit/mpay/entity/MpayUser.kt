@@ -2,7 +2,7 @@ package net.nekocurit.mpay.entity
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import net.nekocurit.x19.data.cookie.WPLauncherCookieMpay
+import net.nekocurit.mc.cookie.MCCookieMpay
 
 @Serializable
 data class MpayUser(
@@ -22,5 +22,5 @@ data class MpayUser(
     @SerialName("pc_ext_info")
     val extendInfo: MpayExtendInfo
 ) {
-    fun toCookie(device: MpayDevice) = WPLauncherCookieMpay(this, device)
+    fun toCookie(device: MpayDevice) = MCCookieMpay(this, device)
 }

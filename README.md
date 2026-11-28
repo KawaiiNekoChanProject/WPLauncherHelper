@@ -1,6 +1,6 @@
-<div align="center"><h1>WPLauncherHelper</h1></div>
+<div align="center"><h1>WPFLauncherProtocol</h1></div>
 
-WPLauncherHelper 是一个使用 KMP (kotlin 跨平台) 轻量的实现
+WPFLauncherProtocol 是一个使用 KMP (kotlin 跨平台) 轻量的实现
 
 **您必须合理地使用它, 项目贡献者及所有者 不会承担 使用者 滥用造成的责任**
 
@@ -71,7 +71,7 @@ repositories {
 
 dependencies {
     // 把 ${version} 替换成最新版本
-    implementation("io.github.kawaiinekochanproject:wplauncher-helper:${version}")
+    implementation("io.github.kawaiinekochanproject:wpflauncher-protocol:${version}")
     // 同时还需要引入一个 ktor http客户端 引擎
     // https://ktor.io/docs/client-engines.html
     implementation("io.ktor:ktor-client-okhttp:${ktorVersion}")
@@ -119,9 +119,9 @@ fun main(vararg args: String) {
         println(state.toWrappedCookie())
         
         // x19 protocol
-        val x19 = WPLauncherAPI.newInstance().login(state)
+        val x19 = WPFLauncherAPI.newInstance().login(state)
         val self = x19.getSelfDetail()
-        println("WPLauncher profile: ${self.name} (${x19.session.id})")
+        println("WPFLauncher profile: ${self.name} (${x19.session.id})")
 
         val details = x19.getItemDetails(4661334467366178884UL)
         val connection = x19.getNetworkServerAddress(4661334467366178884UL)

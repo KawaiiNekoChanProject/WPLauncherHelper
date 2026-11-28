@@ -1,7 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
-import net.nekocurit.x19.WPLauncherAccountAPI
+import net.nekocurit.x19.WPFLauncherAccountAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.online_room.X19OnlineRoom
@@ -16,7 +16,7 @@ import net.nekocurit.x19.data.online_room.X19OnlineRoomMember
  * @param password 房间密码
  */
 @Suppress("SpellCheckingInspection")
-suspend fun WPLauncherAccountAPI.onlineRoomJoin(id: ULong, password: String = "") = postWithAuth(
+suspend fun WPFLauncherAccountAPI.onlineRoomJoin(id: ULong, password: String = "") = postWithAuth(
     path = "/online-lobby-room-enter",
     body = """{"room_id":"$id","password":"$password","check_visibilily":true}"""
 )
@@ -29,7 +29,7 @@ suspend fun WPLauncherAccountAPI.onlineRoomJoin(id: ULong, password: String = ""
  *
  * @param id 房间Id
  */
-suspend fun WPLauncherAccountAPI.onlineRoomLeave(id: ULong) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.onlineRoomLeave(id: ULong) = postWithAuth(
     path = "/online-lobby-room-enter/leave-room",
     body = """{"room_id":"$id"}"""
 )
@@ -39,7 +39,7 @@ suspend fun WPLauncherAccountAPI.onlineRoomLeave(id: ULong) = postWithAuth(
  *
  * @param id 房间Id
  */
-suspend fun WPLauncherAccountAPI.onlineRoomGetMembers(id: ULong) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.onlineRoomGetMembers(id: ULong) = postWithAuth(
     path = "/online-lobby-member/query/list-by-room-id",
     body = """{"room_id":"$id"}"""
 )
@@ -50,7 +50,7 @@ suspend fun WPLauncherAccountAPI.onlineRoomGetMembers(id: ULong) = postWithAuth(
 /**
  * 获取当前加入的房间的连接信息
  */
-suspend fun WPLauncherAccountAPI.onlineRoomCurrentJoinInfo() = postWithAuth(
+suspend fun WPFLauncherAccountAPI.onlineRoomCurrentJoinInfo() = postWithAuth(
     path = "/online-lobby-game-enter"
 )
     .body<ResponseX19Base>()
@@ -63,7 +63,7 @@ suspend fun WPLauncherAccountAPI.onlineRoomCurrentJoinInfo() = postWithAuth(
  *
  * @param name 名称
  */
-suspend fun WPLauncherAccountAPI.onlineRoomSearch(name: String) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.onlineRoomSearch(name: String) = postWithAuth(
     path = "/online-lobby-room/query/search-by-name",
     body = """{"room_name":"$name","res_id":"","version":"1.21.50","offset":0,"length":50}"""
 )

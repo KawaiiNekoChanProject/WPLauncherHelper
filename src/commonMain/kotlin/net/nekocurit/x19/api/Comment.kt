@@ -2,7 +2,7 @@ package net.nekocurit.x19.api
 
 import io.ktor.client.call.body
 import kotlinx.serialization.json.JsonPrimitive
-import net.nekocurit.x19.WPLauncherAccountAPI
+import net.nekocurit.x19.WPFLauncherAccountAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.item.X19Comment
@@ -14,7 +14,7 @@ import kotlin.time.Clock
  * @param id 组件Id
  * @param page 翻页
  */
-suspend fun WPLauncherAccountAPI.getTopItemComments(id: ULong, page: Int = 0) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.getTopItemComments(id: ULong, page: Int = 0) = postWithAuth(
     path = "/user-item-comment/query/rank-by-user-comment-like",
     body = """{"item_id":"$id","offset":${page * 5},"length":5}"""
 )
@@ -29,7 +29,7 @@ suspend fun WPLauncherAccountAPI.getTopItemComments(id: ULong, page: Int = 0) = 
  * @param masterId 如果不为 0 则获取指定评论下的子评论
  * @param page 翻页
  */
-suspend fun WPLauncherAccountAPI.getItemComments(id: ULong, masterId: ULong = 0UL, page: Int = 0) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.getItemComments(id: ULong, masterId: ULong = 0UL, page: Int = 0) = postWithAuth(
     path = "/user-item-comment/query/search-by-item",
     body = """{"item_id":"$id","master_id":"$masterId","offset":${page * 5},"length":5}"""
 )
@@ -37,7 +37,7 @@ suspend fun WPLauncherAccountAPI.getItemComments(id: ULong, masterId: ULong = 0U
     .throwOnNotOk()
     .decode<X19Comment>(this) { itemId = id }
 
-suspend fun WPLauncherAccountAPI.getComment(id: ULong) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.getComment(id: ULong) = postWithAuth(
     path = "/user-item-comment/get",
     body = """{"entity_id":"$id"}"""
 )
@@ -45,7 +45,7 @@ suspend fun WPLauncherAccountAPI.getComment(id: ULong) = postWithAuth(
     .throwOnNotOk()
     .decode<X19Comment>(this) { itemId = id }
 
-suspend fun WPLauncherAccountAPI.likeComment(userId: ULong, commentId: ULong) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.likeComment(userId: ULong, commentId: ULong) = postWithAuth(
     path = "/user-comment-like",
     // 虽然有 has_like 字段  但是实际上启动器无法取消顶状态
     body = """{"entity_id":"0","user_id":"$userId","comment_id":"$commentId","has_like":true}"""
@@ -60,7 +60,7 @@ suspend fun WPLauncherAccountAPI.likeComment(userId: ULong, commentId: ULong) = 
  * @param itemId 物品Id
  * @param content 评论内容
  */
-suspend fun WPLauncherAccountAPI.sendItemComment(itemId: ULong, content: String, replyId: ULong = 0UL) = postWithAuth(
+suspend fun WPFLauncherAccountAPI.sendItemComment(itemId: ULong, content: String, replyId: ULong = 0UL) = postWithAuth(
     path = "/user-item-comment",
     body = """{"entity_id":"0","user_id":"${session.id}","item_id":"$itemId","content":${JsonPrimitive(content)},"master_id":"$replyId","reply_id":"$replyId","total_like":0,"create_time":${Clock.System.now().toEpochMilliseconds()},"comment_type":0}"""
 )

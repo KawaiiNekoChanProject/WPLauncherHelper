@@ -10,7 +10,7 @@ import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.*
 import kotlinx.serialization.json.Json
-import net.nekocurit.x19.data.cookie.WPLauncherCookie4399PC
+import net.nekocurit.mc.cookie.MCCookie4399PC
 import kotlin.time.Clock
 
 @Suppress("SpellCheckingInspection")
@@ -21,7 +21,7 @@ object I4399PCGameAPI {
      * 仅老账号可以登录
      * 存在速率限制
      */
-    suspend fun login(username: String, password: String, onCaptcha: suspend (ByteArray) -> String): WPLauncherCookie4399PC {
+    suspend fun login(username: String, password: String, onCaptcha: suspend (ByteArray) -> String): MCCookie4399PC {
         val client = HttpClient {
             install(HttpCookies)
             install(ContentNegotiation) {
@@ -149,7 +149,7 @@ object I4399PCGameAPI {
                     ?: error(Regex(""""msg":"(.+?)"""").find(it)?.groupValues?.get(1) ?: "未知错误")
             }
 
-        return WPLauncherCookie4399PC(uid, token, time, username.lowercase())
+        return MCCookie4399PC(uid, token, time, username.lowercase())
     }
 
 }
