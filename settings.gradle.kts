@@ -1,1 +1,1 @@
-rootProject.name = "wplauncher-helper"
+rootProject.name = "wpflauncher-protocol"

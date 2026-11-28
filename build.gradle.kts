@@ -59,9 +59,9 @@ mavenPublishing {
     if (privateKey != null) signAllPublications()
     coordinates(rootProject.group.toString(), rootProject.name, rootProject.version.toString())
     pom {
-        name.set("WPLauncherHelper")
-        description.set("A Kotlin multiplatform library for WPLauncher api.")
-        url.set("https://github.com/KawaiiNekoChanProject/WPLauncherHelper")
+        name.set("WPFLauncherProtocol")
+        description.set("A Kotlin multiplatform library for WPFLauncher(+MPay +4399) api.")
+        url.set("https://github.com/$repo")
         licenses {
             license {
                 name.set("Zero-Clause BSD License")
@@ -78,12 +78,6 @@ mavenPublishing {
             connection.set("scm:git:https://github.com/$repo.git")
             developerConnection.set("scm:git:ssh://git@github.com/$repo.git")
             url.set("https://github.com/$repo")
-        }
-        distributionManagement {
-            relocation {
-                groupId.set(rootProject.group.toString())
-                artifactId.set("wpflauncher-protocol")
-            }
         }
     }
 }
