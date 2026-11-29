@@ -1,4 +1,4 @@
-package net.nekocurit.x19
+package net.nekocurit.mc
 
 import io.ktor.utils.io.core.*
 import korlibs.crypto.AES
@@ -10,7 +10,7 @@ import net.nekocurit.utils.nextString
 import kotlin.io.encoding.Base64
 import kotlin.random.Random
 
-object NetEaseEncryptUtils {
+object MCEncryptUtils {
 
     @Suppress("SpellCheckingInspection")
     const val SALT = "0eGsBkhl"

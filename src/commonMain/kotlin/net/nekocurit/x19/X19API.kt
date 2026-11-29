@@ -14,13 +14,14 @@ import net.nekocurit.x19.data.RequestX19Authentication
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19UniSAuth
 import net.nekocurit.mc.cookie.AbstractMCCookie
+import net.nekocurit.mc.MCEncryptUtils
 import net.nekocurit.x19.data.entity.X19AuthenticationEntity.Companion.asX19AuthenticationEntity
 import net.nekocurit.x19.data.entity.X19LoginOtp
 import net.nekocurit.x19.data.entity.X19LoginOtp.Companion.asX19LoginOtp
 import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.x19.extensions.toCookieWithUni
 
-class WPFLauncherAPI(
+class X19API(
     val client: HttpClient,
 ) {
     companion object {
@@ -32,11 +33,11 @@ class WPFLauncherAPI(
                 userAgent("WPFLauncher/0.0.0.0")
             }
         }
-        fun newInstance() = WPFLauncherAPI(newPrivateHttpClient(internal))
+        fun newInstance() = X19API(newPrivateHttpClient(internal))
         fun <T : HttpClientEngineConfig> newInstance(
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
-        ) = WPFLauncherAPI(newPrivateHttpClient(engine, engineConfig, internal))
+        ) = X19API(newPrivateHttpClient(engine, engineConfig, internal))
     }
 
     suspend fun uniCookie(cookie: AbstractMCCookie) = client.post("https://mgbsdk.matrix.netease.com/x19/sdk/uni_sauth") {
@@ -57,7 +58,7 @@ class WPFLauncherAPI(
         contentType(ContentType.Application.Json)
         setBody(RequestX19Authentication.fromLoginOtpRespond(cookie, login).generateRequestBody())
     }
-        .let { NetEaseEncryptUtils.httpDecrypt(it.bodyAsBytes()) }
+        .let { MCEncryptUtils.httpDecrypt(it.bodyAsBytes()) }
         .let { json.decodeFromString<ResponseX19Base>(it) }
         .throwOnNotOk()
         .asX19AuthenticationEntity()

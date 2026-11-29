@@ -1,7 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.game.X19ClientType
 import net.nekocurit.x19.data.skin.X19Skin
@@ -12,7 +12,7 @@ import net.nekocurit.x19.data.skin.X19Skin.SkinMode
  *
  * @param userId 指定用户Id 省略默认为自身
  */
-suspend fun WPFLauncherAccountAPI.getSkin(userId: ULong = session.id) = postWithAuth(
+suspend fun X19UserAPI.getSkin(userId: ULong = session.id) = postWithAuth(
     path = "/user-game-skin/query/search-by-type",
     body = """{"user_id":"$userId","game_type":null,"client_type":"all","entity_id":null}"""
 )
@@ -26,7 +26,7 @@ suspend fun WPFLauncherAccountAPI.getSkin(userId: ULong = session.id) = postWith
  * @param itemId 皮肤ID
  * @param mode 是否应用纤细效果
  */
-suspend fun WPFLauncherAccountAPI.setSkin(itemId: ULong, mode: SkinMode = SkinMode.DEFAULT, clientType: X19ClientType = X19ClientType.Java) = postWithAuth(
+suspend fun X19UserAPI.setSkin(itemId: ULong, mode: SkinMode = SkinMode.DEFAULT, clientType: X19ClientType = X19ClientType.Java) = postWithAuth(
     path = "/user-game-skin-multi",
     body = arrayOf(9, 8, 2, 10, 7)
         .joinToString(",") { """{"game_type":$it,"skin_type":31,"skin_id":"$itemId","skin_mode":${mode.ordinal},"client_type":"${clientType.id}","entity_id":null}""" }

@@ -20,7 +20,7 @@ import net.nekocurit.utils.json
 import net.nekocurit.utils.md5
 import net.nekocurit.utils.nextMacAddress
 import net.nekocurit.utils.nextString
-import net.nekocurit.x19.WPFLUpdaterAPI
+import net.nekocurit.x19.X19UpdaterAPI
 import net.nekocurit.utils.newPrivateHttpClient
 import kotlin.io.encoding.Base64
 import kotlin.random.Random
@@ -49,7 +49,7 @@ class UniSdkMpay(
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
         ) = newInstance(newPrivateHttpClient(engine, engineConfig, internal))
-        suspend fun newInstance(client: HttpClient) = UniSdkMpay(client, version = WPFLUpdaterAPI(client).get().version)
+        suspend fun newInstance(client: HttpClient) = UniSdkMpay(client, version = X19UpdaterAPI(client).get().version)
     }
 
     /**

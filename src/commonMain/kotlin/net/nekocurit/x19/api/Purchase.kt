@@ -2,7 +2,7 @@ package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
 import kotlinx.serialization.json.JsonObject
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.game.X19Purchase
 
@@ -11,7 +11,7 @@ import net.nekocurit.x19.data.game.X19Purchase
  *
  * @param itemId 物品Id (可为 网络服务器Id, 皮肤Id 等)
  */
-suspend fun WPFLauncherAccountAPI.isPurchase(itemId: ULong) = postWithAuth(
+suspend fun X19UserAPI.isPurchase(itemId: ULong) = postWithAuth(
     path = "/item/user-is-purchase-item",
     body = """{"item_id":"$itemId","length":0,"offset":0}"""
 )
@@ -24,7 +24,7 @@ suspend fun WPFLauncherAccountAPI.isPurchase(itemId: ULong) = postWithAuth(
  *
  * @param itemId 物品Id
  */
-suspend fun WPFLauncherAccountAPI.createPurchaseOrder(itemId: ULong) = postWithAuth(
+suspend fun X19UserAPI.createPurchaseOrder(itemId: ULong) = postWithAuth(
     path = "/user-item-purchase",
     body = """{"entity_id":0,"item_id":"$itemId","item_level":0,"user_id":"${session.id}","purchase_time":0,"last_play_time":0,"total_play_time":0,"receiver_id":"","buy_path":"PC_H5_LAUNCH_GAME","coupon_ids":null,"diamond":0,"activity_name":"","batch_count":1}"""
 )
@@ -38,7 +38,7 @@ suspend fun WPFLauncherAccountAPI.createPurchaseOrder(itemId: ULong) = postWithA
  * @param purchase 订单数据
  */
 @Suppress("SpellCheckingInspection")
-suspend fun WPFLauncherAccountAPI.buyItem(purchase: X19Purchase) = postWithAuth(
+suspend fun X19UserAPI.buyItem(purchase: X19Purchase) = postWithAuth(
     path = "/buy-item-result",
     body = """{"orderid":"${purchase.orderId}","buy_type":${purchase.bugType}}"""
 )

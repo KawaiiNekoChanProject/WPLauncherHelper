@@ -13,15 +13,15 @@ import kotlin.time.Clock
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
 
-class WPFLUpdaterAPI(
+class X19UpdaterAPI(
     val client: HttpClient,
 ) {
     companion object {
-        fun newInstance() = WPFLUpdaterAPI(newPrivateHttpClient(WPFLauncherAPI.internal))
+        fun newInstance() = X19UpdaterAPI(newPrivateHttpClient(X19API.internal))
         fun <T : HttpClientEngineConfig> newInstance(
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
-        ) = WPFLUpdaterAPI(newPrivateHttpClient(engine, engineConfig, WPFLauncherAPI.internal))
+        ) = X19UpdaterAPI(newPrivateHttpClient(engine, engineConfig, X19API.internal))
     }
 
     var cache = Pair(Instant.DISTANT_PAST, LatestInfo("", "", ""))

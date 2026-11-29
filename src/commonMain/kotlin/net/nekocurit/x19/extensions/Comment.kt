@@ -1,7 +1,7 @@
 package net.nekocurit.x19.extensions
 
 import net.nekocurit.utils.easyMultiPage
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.api.getItemComments
 import net.nekocurit.x19.api.getTopItemComments
 
@@ -12,7 +12,7 @@ import net.nekocurit.x19.api.getTopItemComments
  * @param page 当前页码
  * @param length 每页长度
  */
-suspend fun WPFLauncherAccountAPI.getTopItemComments(
+suspend fun X19UserAPI.getTopItemComments(
     id: ULong,
     page: Int = 0,
     length: Int = 5
@@ -26,7 +26,7 @@ suspend fun WPFLauncherAccountAPI.getTopItemComments(
  * @param page 当前页码
  * @param length 每页长度
  */
-suspend fun WPFLauncherAccountAPI.getItemComments(
+suspend fun X19UserAPI.getItemComments(
     id: ULong,
     masterId: ULong = 0UL,
     page: Int = 0,

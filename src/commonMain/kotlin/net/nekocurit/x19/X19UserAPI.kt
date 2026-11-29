@@ -5,24 +5,25 @@ import io.ktor.client.call.*
 import io.ktor.client.engine.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
+import net.nekocurit.mc.MCEncryptUtils
 import net.nekocurit.utils.json
 import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.X19Session
 import net.nekocurit.x19.data.entity.X19AuthenticationEntity.Companion.asX19AuthenticationEntity
 
-class WPFLauncherAccountAPI(
+class X19UserAPI(
     val client: HttpClient,
     var session: X19Session
 ) {
 
     companion object {
-        fun newInstance(session: X19Session) = WPFLauncherAccountAPI(newPrivateHttpClient(WPFLauncherAPI.internal), session)
+        fun newInstance(session: X19Session) = X19UserAPI(newPrivateHttpClient(X19API.internal), session)
         fun <T : HttpClientEngineConfig> newInstance(
             session: X19Session,
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
-        ) = WPFLauncherAccountAPI(newPrivateHttpClient(engine, engineConfig, WPFLauncherAPI.internal), session)
+        ) = X19UserAPI(newPrivateHttpClient(engine, engineConfig, X19API.internal), session)
     }
 
     /**
@@ -35,7 +36,7 @@ class WPFLauncherAccountAPI(
         url = "https://x19obtcore.nie.netease.com:8443",
         hasEncrypt = true
     )
-        .let { NetEaseEncryptUtils.httpDecrypt(it.bodyAsBytes()) }
+        .let { MCEncryptUtils.httpDecrypt(it.bodyAsBytes()) }
         .let { json.decodeFromString<ResponseX19Base>(it) }
         .throwOnNotOk()
         .asX19AuthenticationEntity()
@@ -50,9 +51,9 @@ class WPFLauncherAccountAPI(
      */
     suspend fun postWithAuth(path: String, body: String = "", url: String = "https://x19apigatewayobt.nie.netease.com", hasEncrypt: Boolean = false) = client.post("$url$path") {
         header("user-id", session.id)
-        header("user-token", NetEaseEncryptUtils.computeDynamicToken(session.token, path, body))
+        header("user-token", MCEncryptUtils.computeDynamicToken(session.token, path, body))
 
-        setBody(if (hasEncrypt) NetEaseEncryptUtils.httpEncrypt(body) else body)
+        setBody(if (hasEncrypt) MCEncryptUtils.httpEncrypt(body) else body)
     }
 
     /**

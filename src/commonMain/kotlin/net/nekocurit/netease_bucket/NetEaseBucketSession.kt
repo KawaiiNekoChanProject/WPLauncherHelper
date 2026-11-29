@@ -16,7 +16,7 @@ import kotlinx.serialization.json.JsonNull
 import net.nekocurit.utils.json
 import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.utils.serializer.InstantLongSSerializer
-import net.nekocurit.x19.WPFLauncherAPI
+import net.nekocurit.x19.X19API
 import kotlin.time.Instant
 
 /**
@@ -69,7 +69,7 @@ data class NetEaseBucketSession(
             val token = token.removePrefix("Policy ").split(":")
             require(token.size == 2) { "token 格式错误" }
 
-            return NetEaseBucketSession(newPrivateHttpClient(WPFLauncherAPI.internal), token[0], token[1])
+            return NetEaseBucketSession(newPrivateHttpClient(X19API.internal), token[0], token[1])
         }
 
     }

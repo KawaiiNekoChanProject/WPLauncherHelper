@@ -1,7 +1,7 @@
 package net.nekocurit.x19.extensions
 
 import net.nekocurit.utils.retry
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.api.buyItem
 import net.nekocurit.x19.api.createPurchaseOrder
 import net.nekocurit.x19.api.isPurchase
@@ -12,7 +12,7 @@ import kotlin.time.Duration.Companion.seconds
  *
  * @param itemId 物品Id
  */
-suspend fun WPFLauncherAccountAPI.buyItemIfNotHave(itemId: ULong) {
+suspend fun X19UserAPI.buyItemIfNotHave(itemId: ULong) {
     // 有的时候会返回购买尚未成功 但实际上已成功购买
     retry(3, 2.seconds) {
         if (isPurchase(itemId)) return@retry
