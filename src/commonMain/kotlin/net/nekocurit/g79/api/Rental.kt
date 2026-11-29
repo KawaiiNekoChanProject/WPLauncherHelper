@@ -5,6 +5,8 @@ import net.nekocurit.g79.G79UserAPI
 import net.nekocurit.g79.data.ResponseG79Base
 import net.nekocurit.g79.data.ResponseG79BaseMulti
 import net.nekocurit.g79.data.rental_server.G79RentalServer
+import net.nekocurit.mc.response.ResponseBase.Companion.throwOnNotOk
+import net.nekocurit.mc.response.ResponseBaseMulti.Companion.throwOnNotOk
 
 /**
  * 按排序获取租赁服列表

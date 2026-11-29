@@ -5,6 +5,7 @@ import net.nekocurit.g79.G79UserAPI
 import net.nekocurit.g79.data.ResponseG79Base
 import net.nekocurit.g79.data.net_game.G79NetGameAddress
 import net.nekocurit.g79.data.net_game.G79NetGameList
+import net.nekocurit.mc.response.ResponseBase.Companion.throwOnNotOk
 
 /**
  * 获取网络游戏列表

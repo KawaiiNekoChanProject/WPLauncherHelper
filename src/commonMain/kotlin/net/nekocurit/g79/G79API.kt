@@ -13,6 +13,7 @@ import net.nekocurit.g79.data.ResponseG79Base
 import net.nekocurit.g79.data.entity.G79AuthenticationEntity.Companion.asG79AuthenticationEntity
 import net.nekocurit.g79.utils.G79EncryptUtils
 import net.nekocurit.mc.cookie.AbstractMCCookie
+import net.nekocurit.mc.response.ResponseBase.Companion.throwOnNotOk
 import net.nekocurit.utils.json
 import net.nekocurit.utils.newPrivateHttpClient
 

@@ -17,6 +17,7 @@ import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19UniSAuth
 import net.nekocurit.mc.cookie.AbstractMCCookie
 import net.nekocurit.mc.MCEncryptUtils
+import net.nekocurit.mc.response.ResponseBase.Companion.throwOnNotOk
 import net.nekocurit.x19.data.entity.X19AuthenticationEntity.Companion.asX19AuthenticationEntity
 import net.nekocurit.x19.data.entity.X19LoginOtp
 import net.nekocurit.x19.data.entity.X19LoginOtp.Companion.asX19LoginOtp
