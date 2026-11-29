@@ -1,15 +1,12 @@
 package net.nekocurit.g79
 
 import io.ktor.client.*
-import io.ktor.client.call.*
 import io.ktor.client.engine.*
 import io.ktor.client.request.*
 import io.ktor.http.*
 import net.nekocurit.g79.data.G79Session
-import net.nekocurit.g79.data.ResponseG79Base
-import net.nekocurit.g79.data.entity.G79UserDetail
-import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.mc.MCEncryptUtils
+import net.nekocurit.utils.newPrivateHttpClient
 
 class G79UserAPI(
     val client: HttpClient,
@@ -25,20 +22,12 @@ class G79UserAPI(
     }
 
     /**
-     * 获取自身信息
-     */
-    suspend fun getUserDetail() = postWithAuth("/pe-user-detail/get")
-        .body<ResponseG79Base>()
-        .throwOnNotOk()
-        .decode<G79UserDetail>(this)
-
-    /**
      * 向自定义端点发送数据
      *
      * @param path 路径
      * @param body 请求体
      */
-    suspend fun postWithAuth(path: String, body: String = "{}") = client.post(path) {
+    suspend fun postWithAuth(path: String, body: String = "{}", url: String = G79_GAME) = client.post("$url$path") {
         contentType(ContentType.Application.Json)
         header("user-id", session.id.toString())
         header("user-token", MCEncryptUtils.computeDynamicToken(session.token, path, body))
