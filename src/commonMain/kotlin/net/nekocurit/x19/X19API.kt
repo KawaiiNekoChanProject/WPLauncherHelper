@@ -9,6 +9,8 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.json
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import net.nekocurit.utils.json
 import net.nekocurit.x19.data.RequestX19Authentication
 import net.nekocurit.x19.data.ResponseX19Base
@@ -51,7 +53,7 @@ class X19API(
         setBody(cookie.toWrappedCookie())
     }
         .body<ResponseX19Base>()
-        .throwOnNotOk()
+        .throwOnNotOk { it.entity.jsonObject["status"]?.jsonPrimitive?.content }
         .asX19LoginOtp()
 
     suspend fun authentication(cookie: AbstractMCCookie, login: X19LoginOtp) = client.post("https://x19obtcore.nie.netease.com:8443/authentication-otp") {
