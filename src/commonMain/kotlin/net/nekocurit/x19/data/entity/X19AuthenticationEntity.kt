@@ -6,7 +6,7 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.decodeFromJsonElement
 import net.nekocurit.utils.json
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.X19Session
 
@@ -25,9 +25,9 @@ data class X19AuthenticationEntity(
     val isNew: Boolean = false,
 ) {
 
-    fun toAccountAPI(client: HttpClient) = WPFLauncherAccountAPI(client, X19Session(this))
-    fun toAccountAPI() = WPFLauncherAccountAPI.newInstance(X19Session(this))
-    fun <T : HttpClientEngineConfig> toAccountAPI(engine: HttpClientEngineFactory<T>, engineConfig: T.() -> Unit = { }) = WPFLauncherAccountAPI.newInstance(X19Session(this), engine, engineConfig)
+    fun toAccountAPI(client: HttpClient) = X19UserAPI(client, X19Session(this))
+    fun toAccountAPI() = X19UserAPI.newInstance(X19Session(this))
+    fun <T : HttpClientEngineConfig> toAccountAPI(engine: HttpClientEngineFactory<T>, engineConfig: T.() -> Unit = { }) = X19UserAPI.newInstance(X19Session(this), engine, engineConfig)
 
     companion object {
         fun ResponseX19Base.asX19AuthenticationEntity() = json.decodeFromJsonElement<X19AuthenticationEntity>(this.entity)

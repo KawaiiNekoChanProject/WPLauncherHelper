@@ -9,7 +9,7 @@ import net.nekocurit.g79.data.G79Session
 import net.nekocurit.g79.data.ResponseG79Base
 import net.nekocurit.g79.data.entity.G79UserDetail
 import net.nekocurit.utils.newPrivateHttpClient
-import net.nekocurit.x19.NetEaseEncryptUtils
+import net.nekocurit.mc.MCEncryptUtils
 
 class G79UserAPI(
     val client: HttpClient,
@@ -41,7 +41,7 @@ class G79UserAPI(
     suspend fun postWithAuth(path: String, body: String = "{}") = client.post(path) {
         contentType(ContentType.Application.Json)
         header("user-id", session.id.toString())
-        header("user-token", NetEaseEncryptUtils.computeDynamicToken(session.token, path, body))
+        header("user-token", MCEncryptUtils.computeDynamicToken(session.token, path, body))
 
         setBody(body)
     }

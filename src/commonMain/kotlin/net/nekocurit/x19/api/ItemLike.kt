@@ -1,7 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.game.X19ItemLike
 
@@ -13,7 +13,7 @@ import net.nekocurit.x19.data.game.X19ItemLike
  *
  * @param itemId 物品Id
  */
-suspend fun WPFLauncherAccountAPI.requestItemLike(itemId: ULong) = postWithAuth(
+suspend fun X19UserAPI.requestItemLike(itemId: ULong) = postWithAuth(
     path = "/user-item-like",
     body = """{"entity_id":"0","item_id":"$itemId","user_id":"${session.id}","has_like":-1}"""
 )
@@ -28,7 +28,7 @@ suspend fun WPFLauncherAccountAPI.requestItemLike(itemId: ULong) = postWithAuth(
  * @param itemId 组件Id
  * @param flag 是否喜欢  null = 清空状态
  */
-suspend fun WPFLauncherAccountAPI.updateItemLike(commentId: ULong, itemId: ULong, flag: Boolean?) = postWithAuth(
+suspend fun X19UserAPI.updateItemLike(commentId: ULong, itemId: ULong, flag: Boolean?) = postWithAuth(
     path = "/user-item-like/update",
     body = """{"entity_id":"$commentId","item_id":"$itemId","user_id":"${session.id}","has_like":${flag.toHasLikeId()}}"""
 )

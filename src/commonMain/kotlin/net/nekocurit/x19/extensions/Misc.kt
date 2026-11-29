@@ -4,7 +4,7 @@ import io.ktor.client.call.*
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
-import net.nekocurit.x19.WPFLauncherAPI
+import net.nekocurit.x19.X19API
 import net.nekocurit.x19.data.ResponseX19Base
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Instant
@@ -12,7 +12,7 @@ import kotlin.time.Instant
 /**
  * 获取服务端时间
  */
-suspend fun WPFLauncherAPI.getServerTime() = get(
+suspend fun X19API.getServerTime() = get(
     path = "/server-time",
 )
     .body<ResponseX19Base>()

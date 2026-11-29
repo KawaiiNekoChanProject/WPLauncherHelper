@@ -4,8 +4,8 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import net.nekocurit.utils.nextString
 import net.nekocurit.utils.json
-import net.nekocurit.x19.NetEaseEncryptUtils
-import net.nekocurit.x19.WPFLUpdaterAPI
+import net.nekocurit.mc.MCEncryptUtils
+import net.nekocurit.x19.X19UpdaterAPI
 import net.nekocurit.mc.cookie.AbstractMCCookie
 import net.nekocurit.x19.data.entity.X19LoginOtp
 import kotlin.random.Random
@@ -67,7 +67,7 @@ data class RequestX19Authentication(
     }
 
     companion object {
-        suspend fun fromLoginOtpRespond(cookie: AbstractMCCookie, data: X19LoginOtp) = RequestX19Authentication(cookie, data, WPFLUpdaterAPI.newInstance().get().version)
+        suspend fun fromLoginOtpRespond(cookie: AbstractMCCookie, data: X19LoginOtp) = RequestX19Authentication(cookie, data, X19UpdaterAPI.newInstance().get().version)
     }
 
     constructor(cookie: AbstractMCCookie, data: X19LoginOtp, latest: String): this(
@@ -87,6 +87,6 @@ data class RequestX19Authentication(
         val md5Updater: String = "",
     )
 
-    fun generateRequestBody() = NetEaseEncryptUtils.httpEncrypt(json.encodeToString(this))
+    fun generateRequestBody() = MCEncryptUtils.httpEncrypt(json.encodeToString(this))
 
 }

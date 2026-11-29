@@ -1,7 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.body
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.friend.X19Friend
@@ -14,7 +14,7 @@ import net.nekocurit.x19.data.friend.X19PendingFriend
  * @param message 消息
  * @param selfNick 自身名称 通过`getSelfDetail`获取
  */
-suspend fun WPFLauncherAccountAPI.sendFriendRequest(id: ULong, message: String = "", selfNick: String = session.name) = postWithAuth(
+suspend fun X19UserAPI.sendFriendRequest(id: ULong, message: String = "", selfNick: String = session.name) = postWithAuth(
     path = "/user-apply-friend",
     body = """{"fid":$id,"comment":"$selfNick","message":"$message"}"""
 )
@@ -27,7 +27,7 @@ suspend fun WPFLauncherAccountAPI.sendFriendRequest(id: ULong, message: String =
  *
  * @param id 用户Id
  */
-suspend fun WPFLauncherAccountAPI.deleteFriend(id: ULong) = postWithAuth(
+suspend fun X19UserAPI.deleteFriend(id: ULong) = postWithAuth(
     path = "/user-del-friend",
     body = """{"fid":$id}"""
 )
@@ -38,7 +38,7 @@ suspend fun WPFLauncherAccountAPI.deleteFriend(id: ULong) = postWithAuth(
 /**
  * 获取好友列表
  */
-suspend fun WPFLauncherAccountAPI.getFriends() = postWithAuth(
+suspend fun X19UserAPI.getFriends() = postWithAuth(
     path = "/user-allfriends-with-detail"
 )
     .body<ResponseX19BaseMulti>()
@@ -48,7 +48,7 @@ suspend fun WPFLauncherAccountAPI.getFriends() = postWithAuth(
 /**
  * 获取待定好友列表 (即主动添加登录号待审核列表, 获取列表后可以同意/拒绝)
  */
-suspend fun WPFLauncherAccountAPI.getPendingFriends() = postWithAuth(
+suspend fun X19UserAPI.getPendingFriends() = postWithAuth(
     path = "/user-addme-friends"
 )
     .body<ResponseX19BaseMulti>()
@@ -61,7 +61,7 @@ suspend fun WPFLauncherAccountAPI.getPendingFriends() = postWithAuth(
  * @param id 用户Id
  * @param accept 是否接受
  */
-suspend fun WPFLauncherAccountAPI.replyFriendRequest(id: ULong, accept: Boolean) = postWithAuth(
+suspend fun X19UserAPI.replyFriendRequest(id: ULong, accept: Boolean) = postWithAuth(
     path = "/user-reply-friend",
     body = """{"fid":$id,"accept":$accept}"""
 )
@@ -75,7 +75,7 @@ suspend fun WPFLauncherAccountAPI.replyFriendRequest(id: ULong, accept: Boolean)
  * @param id 用户Id
  * @param mark 备注内容 不能包含特殊字符
  */
-suspend fun WPFLauncherAccountAPI.setFriendMark(id: ULong, mark: String) = postWithAuth(
+suspend fun X19UserAPI.setFriendMark(id: ULong, mark: String) = postWithAuth(
     path = "/user-change-friend-mark",
     body = """{"uid":$id,"cid":0,"mark":"$mark"}"""
 )

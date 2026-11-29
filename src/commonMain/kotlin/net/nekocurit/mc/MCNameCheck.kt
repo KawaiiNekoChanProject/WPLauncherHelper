@@ -1,6 +1,6 @@
-package net.nekocurit.x19.utils
+package net.nekocurit.mc
 
-object X19NameCheck {
+object MCNameCheck {
 
     /**
      * 检查名称是否符合《我的世界 中国版》标准

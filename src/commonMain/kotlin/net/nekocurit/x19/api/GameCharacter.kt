@@ -1,7 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.body
-import net.nekocurit.x19.WPFLauncherAccountAPI
+import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.data.ResponseX19Base
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.game.X19GameCharacter
@@ -11,7 +11,7 @@ import net.nekocurit.x19.data.game.X19GameCharacter
  *
  * @param serverId 服务器Id
  */
-suspend fun WPFLauncherAccountAPI.getNetworkServerCharacters(serverId: ULong) = postWithAuth("/game-character/query/user-game-characters", """{"offset":0,"length":10,"user_id":"${session.id}","game_id":"$serverId","game_type":2}""")
+suspend fun X19UserAPI.getNetworkServerCharacters(serverId: ULong) = postWithAuth("/game-character/query/user-game-characters", """{"offset":0,"length":10,"user_id":"${session.id}","game_id":"$serverId","game_type":2}""")
     .body<ResponseX19BaseMulti>()
     .throwOnNotOk()
     .decode<X19GameCharacter>(this)
@@ -22,7 +22,7 @@ suspend fun WPFLauncherAccountAPI.getNetworkServerCharacters(serverId: ULong) = 
  * @param serverId 服务器Id
  * @param name 名称
  */
-suspend fun WPFLauncherAccountAPI.createNetworkServerCharacter(serverId: ULong, name: String) = postWithAuth("/game-character", """{"entity_id":"0","game_id":"$serverId","game_type":2,"user_id":"${session.id}","name":"$name","create_time":555555}""")
+suspend fun X19UserAPI.createNetworkServerCharacter(serverId: ULong, name: String) = postWithAuth("/game-character", """{"entity_id":"0","game_id":"$serverId","game_type":2,"user_id":"${session.id}","name":"$name","create_time":555555}""")
     .body<ResponseX19Base>()
     .throwOnNotOk()
     .decode<X19GameCharacter>(this)
@@ -33,7 +33,7 @@ suspend fun WPFLauncherAccountAPI.createNetworkServerCharacter(serverId: ULong, 
  *
  * @param roleId 角色Id
  */
-suspend fun WPFLauncherAccountAPI.requestDeleteNetworkServerCharacter(roleId: ULong) = postWithAuth("/game-character/pre-delete", """{"entity_id":"$roleId"}""")
+suspend fun X19UserAPI.requestDeleteNetworkServerCharacter(roleId: ULong) = postWithAuth("/game-character/pre-delete", """{"entity_id":"$roleId"}""")
     .body<ResponseX19Base>()
     .throwOnNotOk()
     .decode<X19GameCharacter>(this)
@@ -44,7 +44,7 @@ suspend fun WPFLauncherAccountAPI.requestDeleteNetworkServerCharacter(roleId: UL
  *
  * @param roleId 角色Id
  */
-suspend fun WPFLauncherAccountAPI.applyDeleteNetworkServerCharacter(roleId: ULong) = postWithAuth("/game-character/delete", """{"entity_id":"$roleId"}""")
+suspend fun X19UserAPI.applyDeleteNetworkServerCharacter(roleId: ULong) = postWithAuth("/game-character/delete", """{"entity_id":"$roleId"}""")
     .body<ResponseX19Base>()
     .throwOnNotOk()
     .decode<X19GameCharacter>(this)
