@@ -5,10 +5,10 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonPrimitive
 import net.nekocurit.g79.utils.G79EncryptUtils
 import net.nekocurit.g79.utils.G79SignUtils
+import net.nekocurit.mc.cookie.AbstractMCCookie
 import net.nekocurit.utils.json
 import net.nekocurit.utils.nextString
 import net.nekocurit.utils.nextUuid
-import net.nekocurit.x19.data.cookie.AbstractWPLauncherCookie
 import kotlin.random.Random
 
 @Suppress("SpellCheckingInspection")
@@ -68,7 +68,7 @@ data class RequestG79PeAuth(
             const val STEP = "695616851"
             const val STEP2 = "2146985406"
 
-            fun from(cookie: AbstractWPLauncherCookie): SauthJson {
+            fun from(cookie: AbstractMCCookie): SauthJson {
                 val raw = cookie.toCookie()
                 fun field(name: String) = (raw[name] as? JsonPrimitive)?.content ?: ""
 
@@ -159,7 +159,7 @@ data class RequestG79PeAuth(
         const val PAY_CHANNEL = "dashen_cloudgame"
 
         fun from(
-            cookie: AbstractWPLauncherCookie,
+            cookie: AbstractMCCookie,
             engineVersion: String = ENGINE_VERSION,
             patchVersion: String = PATCH_VERSION,
             patchResourcesHash: String = PATCH_RESOURCES_HASH,

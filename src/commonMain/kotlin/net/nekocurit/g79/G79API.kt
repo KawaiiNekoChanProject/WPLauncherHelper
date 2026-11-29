@@ -13,9 +13,9 @@ import net.nekocurit.g79.data.RequestG79PeAuth
 import net.nekocurit.g79.data.ResponseG79Base
 import net.nekocurit.g79.data.entity.G79AuthenticationEntity.Companion.asG79AuthenticationEntity
 import net.nekocurit.g79.utils.G79EncryptUtils
+import net.nekocurit.mc.cookie.AbstractMCCookie
 import net.nekocurit.utils.json
 import net.nekocurit.utils.newPrivateHttpClient
-import net.nekocurit.x19.data.cookie.AbstractWPLauncherCookie
 
 class G79API(
     val client: HttpClient,
@@ -38,7 +38,7 @@ class G79API(
         ) = G79API(newPrivateHttpClient(engine, engineConfig, internal))
     }
 
-    suspend fun authentication(cookie: AbstractWPLauncherCookie) = client.post("pe-authentication") {
+    suspend fun authentication(cookie: AbstractMCCookie) = client.post("pe-authentication") {
         contentType(ContentType.Application.Json)
         setBody(RequestG79PeAuth.from(cookie).generateRequestBody())
     }
@@ -47,5 +47,5 @@ class G79API(
         .throwOnNotOk()
         .asG79AuthenticationEntity()
 
-    suspend fun login(cookie: AbstractWPLauncherCookie) = G79Session(authentication(cookie))
+    suspend fun login(cookie: AbstractMCCookie) = G79Session(authentication(cookie))
 }
