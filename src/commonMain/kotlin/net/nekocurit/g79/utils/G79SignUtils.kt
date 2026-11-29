@@ -2,18 +2,8 @@ package net.nekocurit.g79.utils
 
 import kotlin.io.encoding.Base64
 
-/**
- * `pe-authentication` 请求签名
- *
- * 对应官方客户端里对 `versionMessage` 做的一轮自定义摘要运算, 结果用于 `sign` 字段。
- * 全部按 32 位无符号运算实现, Kotlin 的 `Int` 溢出环绕正好等价。
- *
- * @param signProfile 轮密钥与移位的分组下标, 官方客户端取 4
- * @param transformRounds 状态变换的轮数, 官方客户端取 7
- */
 object G79SignUtils {
 
-    @Suppress("SpellCheckingInspection")
     private val ROUND_KEY_BYTES = intArrayOf(
         98, 37, 30, 246, 64, 179, 64, 192, 81, 90,
         94, 38, 170, 199, 182, 233, 68, 234, 190, 164,

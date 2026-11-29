@@ -10,7 +10,8 @@ import kotlin.random.Random
 object G79EncryptUtils {
 
     const val KEY_FLAG = 0x0C
-    const val RANDOM_TAIL_LENGTH = 16
+    const val RANDOM_TAIL_LENGTH_REQUEST = 16
+    const val RANDOM_TAIL_LENGTH_RESPONSE = 128
     const val RANDOM_CHARS = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
 
     val keys = arrayOf(
@@ -39,11 +40,11 @@ object G79EncryptUtils {
         }
         .toTypedArray()
 
-    fun httpEncrypt(body: String) = (body.encodeToByteArray() + Random.nextString(RANDOM_TAIL_LENGTH, RANDOM_CHARS).encodeToByteArray())
+    fun httpEncrypt(body: String) = (body.encodeToByteArray() + Random.nextString(RANDOM_TAIL_LENGTH_REQUEST, RANDOM_CHARS).encodeToByteArray())
         .let { input ->
             val keyIndex = (Random.nextInt(keys.size))
 
-            val iv = Random.nextString(16, RANDOM_CHARS).encodeToByteArray()
+            val iv = Random.nextString(RANDOM_TAIL_LENGTH_REQUEST, RANDOM_CHARS).encodeToByteArray()
             val encrypted = AES(keys[keyIndex])
                 .with(CBC, NoPadding, iv)
                 .encrypt(input + ByteArray((input.size + 15) / 16 * 16 - input.size))
@@ -56,57 +57,14 @@ object G79EncryptUtils {
         .decodeToString()
         .filterNot { it.isWhitespace() }
         .hexToByteArray()
-        .let { decryptRaw(it) }
-        .let { extractJsonObject(it) }
-
-
-    fun httpDecrypt(payload: String): String = httpDecrypt(payload.encodeToByteArray())
-
-    // 下为AI生成代码
-    private fun decryptRaw(payload: ByteArray): String {
-        require(payload.size >= 18) { "payload too short: ${payload.size}" }
-        val cipherLength = payload.size - 17
-        require(cipherLength > 0 && cipherLength % 16 == 0) { "invalid ciphertext length: $cipherLength" }
-
-        val keyIndex = (payload.last().toInt() ushr 4) and 0x0F
-        require(keyIndex < keys.size) { "invalid key index: $keyIndex" }
-
-        val iv = payload.copyOfRange(0, 16)
-        val ciphertext = payload.copyOfRange(16, payload.size - 1)
-        val decrypted = AES(keys[keyIndex])
-            .with(CBC, NoPadding, iv)
-            .decrypt(ciphertext)
-
-        val end = decrypted.indexOfLast { it != 0.toByte() }
-        if (end < 0) return ""
-
-        // 只去掉零填充; 末尾 16 字节随机串交给 extractJsonObject 按花括号裁掉,
-        // 服务端填充不一定是零, 定长裁剪可能切掉 JSON 尾部。
-        return decrypted.copyOfRange(0, end + 1).decodeToString()
-    }
-
-    fun extractJsonObject(text: String): String {
-        val start = text.indexOf('{')
-        if (start < 0) return text
-
-        var depth = 0
-        var inString = false
-        var escaped = false
-
-        for (index in start until text.length) {
-            val char = text[index]
-            when {
-                escaped -> escaped = false
-                char == '\\' && inString -> escaped = true
-                char == '"' -> inString = !inString
-                inString -> Unit
-                char == '{' -> depth++
-                char == '}' -> {
-                    depth--
-                    if (depth == 0) return text.substring(start, index + 1)
-                }
-            }
+        .let { raw ->
+            AES(keys[(raw.last().toInt() ushr 4) and 0x0F])
+                .with(CBC, NoPadding, raw.copyOfRange(0, 16))
+                .decrypt(raw.copyOfRange(16, raw.size - 1))
         }
-        return text.substring(start)
-    }
+        .let { decrypted ->
+            val end = decrypted.indexOfLast { it != 0.toByte() }
+            decrypted.copyOfRange(0, end + 1 - RANDOM_TAIL_LENGTH_RESPONSE)
+        }
+        .decodeToString()
 }
