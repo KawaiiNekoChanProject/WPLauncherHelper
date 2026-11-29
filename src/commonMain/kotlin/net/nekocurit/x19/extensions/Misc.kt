@@ -4,6 +4,7 @@ import io.ktor.client.call.*
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.long
+import net.nekocurit.mc.response.ResponseBase.Companion.throwOnNotOk
 import net.nekocurit.x19.X19API
 import net.nekocurit.x19.data.ResponseX19Base
 import kotlin.time.Duration.Companion.hours

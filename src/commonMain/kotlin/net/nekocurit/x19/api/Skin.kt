@@ -1,6 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
+import net.nekocurit.mc.response.ResponseBaseMulti.Companion.throwOnNotOk
 import net.nekocurit.x19.X19UserAPI
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.game.X19ClientType

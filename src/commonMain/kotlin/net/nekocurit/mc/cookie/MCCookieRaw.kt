@@ -10,7 +10,6 @@ data class MCCookieRaw(
     var raw: String
 ): AbstractMCCookie() {
 
-    @Suppress("SpellCheckingInspection")
     @Serializable
     data class WrappedCookie(
         @SerialName("sauth_json")
@@ -18,7 +17,6 @@ data class MCCookieRaw(
     )
 
     init {
-        @Suppress("SpellCheckingInspection")
         if (raw.contains("sauth_json")) {
             raw = json.decodeFromString<WrappedCookie>(raw).real
         }

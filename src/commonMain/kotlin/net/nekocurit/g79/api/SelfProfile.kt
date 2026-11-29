@@ -4,6 +4,7 @@ import io.ktor.client.call.*
 import net.nekocurit.g79.G79UserAPI
 import net.nekocurit.g79.data.ResponseG79Base
 import net.nekocurit.g79.data.entity.G79UserDetail
+import net.nekocurit.mc.response.ResponseBase.Companion.throwOnNotOk
 
 /**
  * 获取自身信息

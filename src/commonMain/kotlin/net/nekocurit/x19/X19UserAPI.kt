@@ -6,6 +6,7 @@ import io.ktor.client.engine.*
 import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import net.nekocurit.mc.MCEncryptUtils
+import net.nekocurit.mc.response.ResponseBase.Companion.throwOnNotOk
 import net.nekocurit.utils.json
 import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.x19.data.ResponseX19Base

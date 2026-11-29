@@ -1,6 +1,7 @@
 package net.nekocurit.x19.api
 
 import io.ktor.client.call.*
+import net.nekocurit.mc.response.ResponseBaseMulti.Companion.throwOnNotOk
 import net.nekocurit.x19.X19API
 import net.nekocurit.x19.data.ResponseX19BaseMulti
 import net.nekocurit.x19.data.client.X19ClientVersion
@@ -14,4 +15,4 @@ suspend fun X19API.getMCVersions() = get(
 )
     .body<ResponseX19BaseMulti>()
     .throwOnNotOk()
-    .decodeNoAuth<X19ClientVersion>()
+    .decodeUnAuth<X19ClientVersion>()
