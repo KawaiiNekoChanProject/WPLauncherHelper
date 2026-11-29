@@ -16,8 +16,20 @@ data class ResponseX19Base(
     val isOk
         get() = code == 0
 
-    fun throwOnNotOk() = apply {
-        if (!isOk) error(message)
+    /**
+     * 如果 API 是错误返回就抛出异常
+     *
+     * @param buildException 如何构造异常体 (理论上你也可以在构造阶段抛出异常)
+     *
+     * @param
+     */
+    fun throwOnNotOk(buildException: (ResponseX19Base) -> Any? = { message }) = apply {
+        if (!isOk) {
+            when(val e = buildException(this)) {
+                is Throwable -> throw e
+                else -> error(e ?: "unknown error")
+            }
+        }
     }
 
     fun unit() = let { }
