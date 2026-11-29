@@ -63,6 +63,11 @@ WPFLauncherProtocol 是一个使用 KMP (kotlin 跨平台) 轻量的实现
 - 🟨 g79 (半残)
   - 🟩 登录 (pe-authentication)
   - 🟩 查询自身信息
+  - 🟩 网络游戏
+      - 🟩 获取列表
+      - 🟩 获取直连IP
+  - 🟨 租赁服
+      - 🟩 获取列表
 
 ## 作为库使用
 
@@ -77,6 +82,8 @@ dependencies {
     // 同时还需要引入一个 ktor http客户端 引擎
     // https://ktor.io/docs/client-engines.html
     implementation("io.ktor:ktor-client-okhttp:${ktorVersion}")
+    // 这是一个可选的推荐库, 它可以自动完成验证码 (非常适合用于自动化)
+    implementation("io.github.kawaiinekochanproject:i4399-ocr:${i4399OcrVersion}")
 }
 ```
 
@@ -106,12 +113,7 @@ fun main(vararg args: String) {
                 api.login(
                     username = username,
                     password = password,
-                    onCaptcha = { raw ->
-                        File("captcha.png").writeBytes(raw)
-
-                        println("Input captcha code(captcha.png):")
-                        readln()
-                    },
+                    onCaptcha = I4399Ocr::ocr,
                     onRealName = { error("当前账号尚未完成认证") }
                 )
             }
