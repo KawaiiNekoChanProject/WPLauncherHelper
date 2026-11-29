@@ -8,18 +8,18 @@ import io.ktor.client.statement.*
 import net.nekocurit.utils.json
 import net.nekocurit.utils.newPrivateHttpClient
 import net.nekocurit.x19.data.ResponseX19Base
-import net.nekocurit.x19.data.MCSession
+import net.nekocurit.x19.data.X19Session
 import net.nekocurit.x19.data.entity.X19AuthenticationEntity.Companion.asX19AuthenticationEntity
 
 class WPFLauncherAccountAPI(
     val client: HttpClient,
-    var session: MCSession
+    var session: X19Session
 ) {
 
     companion object {
-        fun newInstance(session: MCSession) = WPFLauncherAccountAPI(newPrivateHttpClient(WPFLauncherAPI.internal), session)
+        fun newInstance(session: X19Session) = WPFLauncherAccountAPI(newPrivateHttpClient(WPFLauncherAPI.internal), session)
         fun <T : HttpClientEngineConfig> newInstance(
-            session: MCSession,
+            session: X19Session,
             engine: HttpClientEngineFactory<T>,
             engineConfig: T.() -> Unit = { }
         ) = WPFLauncherAccountAPI(newPrivateHttpClient(engine, engineConfig, WPFLauncherAPI.internal), session)

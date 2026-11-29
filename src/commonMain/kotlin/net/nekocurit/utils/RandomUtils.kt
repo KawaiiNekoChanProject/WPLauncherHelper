@@ -1,6 +1,7 @@
 package net.nekocurit.utils
 
 import kotlin.random.Random
+import kotlin.uuid.Uuid
 
 fun Random.nextString(length: Int, charsets: String = "0123456789abcde") = (1..length)
     .map { charsets.random(this) }
@@ -24,3 +25,5 @@ fun Random.nextMacAddress(separator: String = ":", uppercase: Boolean = true) = 
                 }
             }
     }
+
+fun Random.nextUuid() = Uuid.fromLongs(nextLong(), nextLong())
