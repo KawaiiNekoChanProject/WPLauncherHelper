@@ -27,4 +27,10 @@ data class ResponseG79Base(
             it.api = api
             block(it)
         }
+
+    inline fun <reified T: G79Entity> decodeNoAuth(block: T.() -> Unit = {}) = json
+        .decodeFromJsonElement<T>(entity)
+        .also {
+            block(it)
+        }
 }

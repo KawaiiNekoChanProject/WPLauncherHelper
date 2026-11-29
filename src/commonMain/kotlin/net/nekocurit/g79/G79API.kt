@@ -8,7 +8,6 @@ import io.ktor.client.request.*
 import io.ktor.client.statement.*
 import io.ktor.http.*
 import io.ktor.serialization.kotlinx.json.json
-import net.nekocurit.g79.data.G79Session
 import net.nekocurit.g79.data.RequestG79PeAuth
 import net.nekocurit.g79.data.ResponseG79Base
 import net.nekocurit.g79.data.entity.G79AuthenticationEntity.Companion.asG79AuthenticationEntity
@@ -27,7 +26,6 @@ class G79API(
             }
             defaultRequest {
                 userAgent("libhttpclient/1.0.0.0")
-                url("https://g79obtapigtcoregray.minecraft.cn")
             }
         }
 
@@ -38,7 +36,7 @@ class G79API(
         ) = G79API(newPrivateHttpClient(engine, engineConfig, internal))
     }
 
-    suspend fun authentication(cookie: AbstractMCCookie) = client.post("pe-authentication") {
+    suspend fun authentication(cookie: AbstractMCCookie) = client.post("$G79_SESSION/pe-authentication") {
         contentType(ContentType.Application.Json)
         setBody(RequestG79PeAuth.from(cookie).generateRequestBody())
     }
@@ -46,6 +44,4 @@ class G79API(
         .let { json.decodeFromString<ResponseG79Base>(it) }
         .throwOnNotOk()
         .asG79AuthenticationEntity()
-
-    suspend fun login(cookie: AbstractMCCookie) = G79Session(authentication(cookie))
 }
