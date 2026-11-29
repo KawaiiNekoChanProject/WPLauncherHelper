@@ -60,7 +60,9 @@ WPFLauncherProtocol 是一个使用 KMP (kotlin 跨平台) 轻量的实现
         - 🟩 根据 **启动器账号 EntityId** 获取玩家皮肤
     - 🟩 算法
         - 🟩 根据 **UUID** 计算 **启动器账号 EntityId**
-- 🟥 g79
+- 🟨 g79 (半残)
+  - 🟩 登录 (pe-authentication)
+  - 🟩 查询自身信息
 
 ## 作为库使用
 
